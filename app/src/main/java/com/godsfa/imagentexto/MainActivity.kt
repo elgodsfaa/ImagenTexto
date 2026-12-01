@@ -78,16 +78,7 @@ fun AppImagenTexto() {
 
         }
     ) {
-        Button(
-            onClick = {colorFondo = colorAleatorio()}
-            ,modifier = Modifier.align(Alignment.TopEnd)
-        ) {
 
-            Text(text = "Cambiar Color Fondo"
-                 ,color = Color.Red
-
-            )
-        }
         /*Image(
             painter = painterResource(id = R.drawable.gta6)
             ,contentDescription = "Imagen De Gta"
@@ -96,6 +87,16 @@ fun AppImagenTexto() {
                 .fillMaxSize()
         )*/
         imagenInteractiva()
+        Button(
+            onClick = {colorFondo = colorAleatorio()}
+            ,modifier = Modifier.align(Alignment.TopEnd)
+        ) {
+
+            Text(text = "Cambiar Color Fondo"
+                ,color = Color.Red
+
+            )
+        }
         //Offset : clase que represeta el desplazamiento bidimensional (x, y) Float
         //pointerInput: funcion de extension  de modifier que detecta eventos o gestos del usuario
         //Usuario, por ejemplo clicks, arrastres...
@@ -160,7 +161,7 @@ fun imagenInteractiva() {
             ,modifier = Modifier
                 .graphicsLayer(
                     scaleX = escala.coerceIn(0.5f, 4f), //establecer limites de escala de la x
-                    scaleY = escala.coerceIn(0.5f, 3f),//establecer limites de escala de la y
+                    scaleY = escala.coerceIn(0.5f, 4f),//establecer limites de escala de la y
                     translationX = posicion.x, //desplazamiento en x
                     translationY = posicion.y, //desplazamiento en y
                     rotationZ = rotacion //rotacion de la imagen sobre eje z
