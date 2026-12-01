@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
@@ -26,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -86,13 +88,14 @@ fun AppImagenTexto() {
 
             )
         }
-        Image(
+        /*Image(
             painter = painterResource(id = R.drawable.gta6)
             ,contentDescription = "Imagen De Gta"
             ,modifier = Modifier
                 .align(Alignment.Center)
                 .fillMaxSize()
-        )
+        )*/
+        imagenInteractiva()
         //Offset : clase que represeta el desplazamiento bidimensional (x, y) Float
         //pointerInput: funcion de extension  de modifier que detecta eventos o gestos del usuario
         //Usuario, por ejemplo clicks, arrastres...
@@ -131,16 +134,43 @@ fun AppImagenTexto() {
         )
     }
 }
-fun colorAleatorio():Color{
-    val rojo = kotlin.random.Random.nextFloat()
-    val verde = kotlin.random.Random.nextFloat()
-    val azul = kotlin.random.Random.nextFloat()
-    //val rojo = (0..255).random()
-    return Color(rojo, verde, azul)
-}
-
 
 @Composable
+fun imagenInteractiva() {
+    //creamos variable para la escala de la imagen (1f es la escala normal)
+    var escala by remember { mutableStateOf(1f) }
+    //creamos variable para la posicion de la imagen
+    var posicion by remember { mutableStateOf(Offset.Zero) }
+    //para habilitar gestoa tactiles usamos la funcion detectTransformGestures
+    var rotacion by remember { mutableStateOf(0f) }
+    Box(modifier = Modifier
+        .fillMaxSize()
+        .pointerInput(Unit){
+        detectTransformGestures { _, desplazamiento, zoom, rotacionAngulo ->
+            escala *= zoom //aplicar el zoom actualizando la escla
+            posicion += desplazamiento //aplicar el desplazamiento actualizando la posicion
+            rotacion += rotacionAngulo //no la usamos
+            }
+        }
+        , contentAlignment = Alignment.Center)
+    {
+        Image(
+            painter = painterResource(id = R.drawable.gta6)
+            ,contentDescription = "Imagen De Gta"
+            ,modifier = Modifier
+                .graphicsLayer(
+                    scaleX = escala.coerceIn(0.5f, 4f), //establecer limites de escala de la x
+                    scaleY = escala.coerceIn(0.5f, 3f),//establecer limites de escala de la y
+                    translationX = posicion.x, //desplazamiento en x
+                    translationY = posicion.y, //desplazamiento en y
+                    rotationZ = rotacion //rotacion de la imagen sobre eje z
+                )
+        )
+
+    }
+}
+@Composable
+
 @Preview
 fun  ImagenTextoPreview(){
     AppImagenTexto()
@@ -148,6 +178,11 @@ fun  ImagenTextoPreview(){
 }
 
 
-
-
+fun colorAleatorio():Color{
+    val rojo = kotlin.random.Random.nextFloat()
+    val verde = kotlin.random.Random.nextFloat()
+    val azul = kotlin.random.Random.nextFloat()
+    //val rojo = (0..255).random()
+    return Color(rojo, verde, azul)
+}
 
